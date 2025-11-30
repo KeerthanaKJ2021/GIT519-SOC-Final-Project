@@ -1,0 +1,518 @@
+/* -------------------------------------------------------- */
+/* --- COLOR PALETTE UPDATES FOR DARK, ELEGANT SOC LOOK --- */
+/* -------------------------------------------------------- */
+:root {
+  --blk: #0d0d0d;
+  --wht: #ffffff;
+  --gry: #e6e2d7;   
+  --light-gry: rgba(255, 255, 255, 0.15);
+  --accent-red: #a31414;
+  --accent-gold: #dfb93c;  
+  --shadow-lg: 0 4px 15px rgba(0,0,0,0.4);
+  --font-main: 'Cinzel', serif;
+  --font-secondary: 'Georgia', serif;
+}
+
+/* -------------------------------------------------------- */
+/* --- LIGHT MODE OVERRIDES --- */
+/* -------------------------------------------------------- */
+
+body.light-mode {
+  --blk: #f9eed1;                 
+  --wht: #000000;                 
+  --gry: #646464;                    
+  --light-gry: rgba(208, 202, 192, 0.15);
+  --accent-red: #b03030; /* softer red */
+  --accent-gold: #b88a1b; /* darker gold for light bg */
+  --shadow-lg: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* -------------------------------------------------------- */
+/* --- GLOBAL STYLING --- */
+/* -------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-secondary);
+  background-color: var(--blk);
+  color: var(--gry);
+  line-height: 1.7;
+}
+
+/* repeating textured image */
+main {
+  width: 1280px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+/* universal layout container for clean spacing */
+section {
+  width: 1280px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--gry);
+  background: rgba(20, 20, 20, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* -------------------------------------------------------- */
+/* --- HEADER & NAV --- */
+/* -------------------------------------------------------- */
+header {
+  background: linear-gradient(to bottom, #000, #1a1a1a);
+  color: var(--accent-gold);
+  text-align: center;
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--accent-gold);
+  box-shadow: var(--shadow-lg);
+}
+
+h1 {
+  font-family: var(--font-main);
+  letter-spacing: 2px;
+  font-size: 2.4rem;
+}
+
+#menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+#menu a {
+  text-decoration: none;
+  color: #e6e2d7;
+  font-weight: bold;
+  font-family: var(--font-main);
+  transition: 0.3s ease;
+}
+
+#menu a:hover {
+  color: var(--accent-gold);
+}
+
+#dark-light-mode {
+  padding: 10px 16px;
+  border: 1px solid var(--accent-gold);
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: 0.3s ease;
+
+  margin-top: 1rem;
+  display: inline-block;
+}
+
+/* -------------------------------------------------------- */
+/* --- HEADINGS --- */
+/* -------------------------------------------------------- */
+h2 {
+  color: var(--accent-gold);
+  font-family: var(--font-main);
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+h3 {
+  color: var(--accent-red);
+  font-family: var(--font-main);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* -------------------------------------------------------- */
+/* --- INTRO SECTION --- */
+/* -------------------------------------------------------- */
+#intro {
+  background: var(--light-gry);
+  color: var(--gry);
+  align-items: center;
+  padding-left: 7rem;
+  padding-right: 7rem;
+}
+
+#intro img {
+  width: 100%;
+  max-width: 150px;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.book-summary {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem 1.25rem;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.book-grid img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  object-fit: cover;
+}
+
+.book-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.book-text ul {
+  margin: 1rem 0;
+  padding-left: 1.2rem;
+  list-style: none;
+}
+
+/* -------------------------------------------------------- */
+/* --- CHARACTER SHOWCASE --- */
+/* -------------------------------------------------------- */
+#main-characters {
+  background: var(--light-gry);
+  align-items: center;
+  text-align: center;
+}
+
+.character {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.character > * {
+  margin-bottom: 1.2rem;
+  padding-left: 5rem;
+  padding-right: 5rem;
+}
+
+.character.currentMC {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.character img {
+  width: 80%;
+  max-width: 280px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--accent-gold);
+}
+
+.character figcaption {
+  color: rgba(212, 175, 55, 0.75);
+}
+
+.character-buttons button {
+  padding: 10px 16px;
+  border: 1px solid var(--accent-gold);
+  background: var(--blk);
+  color: var(--gry);
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: 0.3s ease;
+}
+
+.character-buttons button.active,
+.character-buttons button:hover {
+  background: var(--accent-red);
+  color: var(--wht);
+  border-color: var(--accent-red);
+}
+
+.character blockquote {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 1.2rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--accent-gold);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.45);
+  font-style: italic;
+  font-size: 1.25rem;
+  margin: 1.5rem auto;
+  max-width: 700px;
+}
+
+.quote {
+  color: var(--wht);
+}
+
+/* -------------------------------------------------------- */
+/* --- AUTHOR --- */
+/* -------------------------------------------------------- */
+#author {
+  background: var(--light-gry);
+  color: var(--gry);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-left: 8rem;
+  padding-right: 8rem;
+}
+
+#author img {
+  width: 300px;
+  height: 300px;
+  margin-bottom: 1rem;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--accent-gold);
+}
+
+/* -------------------------------------------------------- */
+/* --- GAME --- */
+/* -------------------------------------------------------- */
+#game {
+  background-color: var(--light-gry);
+  box-shadow: var(--shadow-lg);
+  margin: 2rem auto;
+  padding: 1.5rem 6rem;
+  text-align: center;
+  border-radius: 8px;
+}
+
+#guessInput {
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#guessBtn {
+  background: var(--accent-red);
+  color: var(--wht);
+  padding: 0.75rem;
+  margin-top: 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  cursor: pointer;
+}
+
+
+/* -------------------------------------------------------- */
+/* --- BUY + CONTACT DIVS SIDE BY SIDE --- */
+/* -------------------------------------------------------- */
+#buy-and-contact {
+  display: flex;
+  gap: 2rem;
+  margin: 3rem auto;
+  background: none;
+  padding: 0;
+}
+
+.buy {
+  width: 50%;
+  background: var(--light-gry);
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.buy a {
+  display: inline-block;
+}
+
+.buy a img {
+  width: 90px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.buy a img:hover {
+  transform: scale(1.08);
+}
+
+.contact {
+  width: 50%;
+  background: var(--light-gry);
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* -------------------------------------------------------- */
+/* --- FORM STYLING --- */
+/* -------------------------------------------------------- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact label {
+  font-weight: bold;
+  color: var(--accent-gold);
+}
+
+.contact input,
+.contact textarea {
+  background: var(--blk);
+  color: var(--gry);
+  border: 1px solid var(--accent-gold);
+  padding: 0.6rem;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.contact textarea {
+  resize: vertical;
+}
+
+.contact p {
+  color: var(--accent-red);
+  margin: 0.3rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.contact input.error,
+.contact textarea.error {
+  border: 2px solid var(--accent-red);
+}
+
+.required {
+  color: var(--accent-red);
+}
+
+.contact button {
+  margin: 1rem auto 0 auto;
+  display: block;
+  background: var(--accent-red);
+  color: var(--wht);
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-main);
+}
+
+.contact button:hover {
+  background: #7c0f0f;
+}
+
+.contact fieldset {
+  border-color: var(--accent-gold);
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.contact fieldset legend {
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+.contact fieldset label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-gold);
+  cursor: pointer;
+}
+
+.contact fieldset input[type="radio"] {
+  margin-right: 0.4rem;
+}
+
+/* -------------------------------------------------------- */
+/* --- CONFIRMATION POP-UP --- */
+/* -------------------------------------------------------- */
+
+#popupModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#popupModal.hidden {
+  display: none;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  color: #111;
+}
+
+.popup-content h4 {
+  margin-top: 0;
+  color: var(--accent-red);
+}
+
+#closePopup {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--accent-red);
+}
+
+
+/* -------------------------------------------------------- */
+/* --- FOOTER --- */
+/* -------------------------------------------------------- */
+footer {
+  background: #000;
+  color: var(--accent-gold);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--accent-gold);
+}
